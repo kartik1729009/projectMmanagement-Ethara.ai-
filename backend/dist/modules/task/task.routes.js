@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const task_controller_js_1 = require("./task.controller.js");
+const auth_middleware_js_1 = require("../../middlewares/auth.middleware.js");
+const requireProjectMember_js_1 = require("../../middlewares/requireProjectMember.js");
+const taskAware_middleware_js_1 = require("../../middlewares/taskAware.middleware.js");
+const taskRouter = (0, express_1.Router)();
+taskRouter.use(auth_middleware_js_1.auth);
+taskRouter.post("/createTask", requireProjectMember_js_1.requireProjectMember, task_controller_js_1.createTask);
+taskRouter.get("/getProjectTasks/:projectId", requireProjectMember_js_1.requireProjectMember, task_controller_js_1.getProjectTasks);
+taskRouter.get("/getTaskById/:taskId", requireProjectMember_js_1.requireProjectMember, task_controller_js_1.getTaskById);
+taskRouter.put("/updateTask", taskAware_middleware_js_1.taskAwareMiddleware, requireProjectMember_js_1.requireProjectMember, task_controller_js_1.updateTask);
+taskRouter.delete("/deleteTask/:taskId", task_controller_js_1.deleteTask);
+exports.default = taskRouter;

@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const project_controller_js_1 = require("./project.controller.js");
+const auth_middleware_js_1 = require("../../middlewares/auth.middleware.js");
+const requireProjectMember_js_1 = require("../../middlewares/requireProjectMember.js");
+const role_middleware_js_1 = require("../../middlewares/role.middleware.js");
+const projectRouter = (0, express_1.Router)();
+projectRouter.use(auth_middleware_js_1.auth);
+projectRouter.post("/createProject", project_controller_js_1.createProject);
+projectRouter.get("/getUserProjects", project_controller_js_1.getUserProjects);
+projectRouter.get("/getProjectById/:projectId", requireProjectMember_js_1.requireProjectMember, project_controller_js_1.getProjectById);
+projectRouter.post("/addMember", requireProjectMember_js_1.requireProjectMember, role_middleware_js_1.requireProjectAdmin, project_controller_js_1.addMember);
+projectRouter.put("/updateProject", requireProjectMember_js_1.requireProjectMember, role_middleware_js_1.requireProjectAdmin, project_controller_js_1.updateProject);
+projectRouter.delete("/deleteProject/:projectId", project_controller_js_1.deleteProject);
+exports.default = projectRouter;
